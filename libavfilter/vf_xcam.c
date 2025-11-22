@@ -26,8 +26,11 @@
 #include <xcam/capi/xcam_handle.h>
 #include "libavutil/avstring.h"
 #include "libavutil/opt.h"
+#include "libavutil/mem.h"
 #include "framesync.h"
 #include "internal.h"
+#include "formats.h"
+#include "video.h"
 
 typedef struct XCamVideoFilterBuf {
     XCamVideoBuffer buf;
@@ -318,7 +321,7 @@ AVFilter ff_vf_xcam = {
     .priv_size     = sizeof(XCAMContext),
     .priv_class    = &xcam_class,
     .init          = xcam_init,
-    .query_formats = xcam_query_formats,
+    FILTER_QUERY_FUNC(xcam_query_formats),
     .outputs       = xcam_outputs,
     .activate      = xcam_activate,
     .uninit        = xcam_uninit,
