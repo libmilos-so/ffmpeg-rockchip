@@ -320,7 +320,6 @@ static const AVFilterPad xcam_outputs[] = {
         .type         = AVMEDIA_TYPE_VIDEO,
         .config_props = xcam_config_output
     },
-    { NULL }
 };
 
 AVFilter ff_vf_xcam = {
