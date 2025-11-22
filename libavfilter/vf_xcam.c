@@ -330,7 +330,7 @@ AVFilter ff_vf_xcam = {
     .priv_class    = &xcam_class,
     .init          = xcam_init,
     FILTER_QUERY_FUNC(xcam_query_formats),
-    .outputs       = xcam_outputs,
+    FILTER_OUTPUTS(xcam_outputs),
     .activate      = xcam_activate,
     .uninit        = xcam_uninit,
     .flags         = AVFILTER_FLAG_DYNAMIC_INPUTS
