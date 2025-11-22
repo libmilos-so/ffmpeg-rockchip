@@ -241,6 +241,7 @@ version 4.4:
 - msad video filter
 - gophers protocol
 - RIST protocol via librist
+- xcam filter
 
 
 version 4.3:
