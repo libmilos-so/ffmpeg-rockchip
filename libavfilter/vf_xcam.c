@@ -30,6 +30,7 @@
 #include "framesync.h"
 #include "internal.h"
 #include "formats.h"
+#include "filters.h"
 #include "video.h"
 
 typedef struct XCamVideoFilterBuf {
@@ -225,17 +226,23 @@ static av_cold int xcam_init(AVFilterContext *ctx)
         return AVERROR(EINVAL);
     }
 
-    s->inbufs = av_mallocz_array(s->nb_inputs + 1, sizeof(XCamVideoFilterBuf *));
+    s->inbufs = av_malloc_array(s->nb_inputs + 1, sizeof(XCamVideoFilterBuf *));
+    if (!s->inbufs)
+        return AVERROR(ENOMEM);
+    memset(s->inbufs, 0, (s->nb_inputs + 1) * sizeof(XCamVideoFilterBuf *));
+
     for (int i = 0; i < s->nb_inputs; i++) {
-        s->inbufs[i] = av_mallocz_array(1, sizeof(XCamVideoFilterBuf));
+        s->inbufs[i] = av_mallocz(sizeof(XCamVideoFilterBuf));
         if (!s->inbufs[i])
             return AVERROR(ENOMEM);
-        s->inbufs[i]->buf.map = xcambuf_map;
+        s->inbufs[i]->buf.map   = xcambuf_map;
         s->inbufs[i]->buf.unmap = xcambuf_unmap;
     }
 
-    s->outbuf = av_mallocz_array(1, sizeof(XCamVideoFilterBuf));
-    s->outbuf->buf.map = xcambuf_map;
+    s->outbuf = av_mallocz(sizeof(XCamVideoFilterBuf));
+    if (!s->outbuf)
+        return AVERROR(ENOMEM);
+    s->outbuf->buf.map   = xcambuf_map;
     s->outbuf->buf.unmap = xcambuf_unmap;
 
     for (int i = 0; i < s->nb_inputs; i++) {
